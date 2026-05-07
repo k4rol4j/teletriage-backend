@@ -1,0 +1,23 @@
+[
+  {
+    "input": {
+      "age": 70,
+      "symptom_chest_pain": 1
+    },
+    "expected_esi": 2
+  },
+  {
+    "input": {
+      "age": 30,
+      "symptom_fever": 1,
+      "symptom_cough": 1
+    },
+    "expected_esi": 4
+  },
+  {
+    "input": {
+      "age": 22
+    },
+    "expected_esi": 5
+  }
+]
