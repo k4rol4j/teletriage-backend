@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Teleporada wstępna</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Teleporada wstępna</h1>
+    <p>Wypełnij dane pacjenta i zaznacz objawy.</p>
+
+    <label>Wiek:</label>
+    <input type="number" id="age" min="0" required>
+
+    <label>Temperatura:</label>
+    <input type="number" id="temperature" step="0.1">
+
+    <h3>Objawy</h3>
+
+    <label><input type="checkbox" id="symptom_chest_pain"> Ból w klatce piersiowej</label>
+    <label><input type="checkbox" id="symptom_sob"> Duszność</label>
+    <label><input type="checkbox" id="symptom_unconscious"> Utrata przytomności</label>
+    <label><input type="checkbox" id="symptom_fever"> Gorączka</label>
+    <label><input type="checkbox" id="symptom_cough"> Kaszel</label>
+    <label><input type="checkbox" id="symptom_headache"> Ból głowy</label>
+    <label><input type="checkbox" id="symptom_vomiting"> Wymioty</label>
+    <label><input type="checkbox" id="symptom_abdominal_pain"> Ból brzucha</label>
+    <label><input type="checkbox" id="symptom_dizziness"> Zawroty głowy</label>
+
+    <label><input type="checkbox" id="symptom_seizure"> Drgawki</label>
+    <label><input type="checkbox" id="symptom_bleeding"> Krwawienie</label>
+    <label><input type="checkbox" id="symptom_confusion"> Splątanie</label>
+    <label><input type="checkbox" id="symptom_cyanosis"> Sinienie skóry</label>
+    <label><input type="checkbox" id="symptom_stroke_symptoms"> Objawy udaru</label>
+    <label><input type="checkbox" id="symptom_diarrhea"> Biegunka</label>
+    <label><input type="checkbox" id="symptom_fatigue"> Zmęczenie</label>
+    <label><input type="checkbox" id="symptom_back_pain"> Ból pleców</label>
+    <label><input type="checkbox" id="symptom_sore_throat"> Ból gardła</label>
+    <label><input type="checkbox" id="symptom_dehydration"> Odwodnienie</label>
+    <label><input type="checkbox" id="symptom_palpitations"> Kołatanie serca</label>
+    <label><input type="checkbox" id="symptom_high_bp"> Wysokie ciśnienie</label>
+    <label><input type="checkbox" id="symptom_low_bp"> Niskie ciśnienie</label>
+    <label><input type="checkbox" id="symptom_fainting"> Omdlenie</label>
+
+    <h3>Czynniki ryzyka</h3>
+
+    <label><input type="checkbox" id="pregnant"> Ciąża</label>
+    <label><input type="checkbox" id="chronic_disease"> Choroba przewlekła</label>
+    <label><input type="checkbox" id="diabetes"> Cukrzyca</label>
+    <label><input type="checkbox" id="heart_disease"> Choroba serca</label>
+    <label><input type="checkbox" id="immunocompromised"> Obniżona odporność</label>
+
+    <button onclick="sendTriage()">Oblicz poziom ESI</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checked(id) {
+    return document.getElementById(id).checked ? 1 : 0;
+}
+
+function sendTriage() {
+    const data = {
+        age: Number(document.getElementById("age").value),
+        temperature: Number(document.getElementById("temperature").value),
+
+        symptom_chest_pain: checked("symptom_chest_pain"),
+        symptom_sob: checked("symptom_sob"),
+        symptom_unconscious: checked("symptom_unconscious"),
+        symptom_fever: checked("symptom_fever"),
+        symptom_cough: checked("symptom_cough"),
+        symptom_headache: checked("symptom_headache"),
+        symptom_vomiting: checked("symptom_vomiting"),
+        symptom_abdominal_pain: checked("symptom_abdominal_pain"),
+        symptom_dizziness: checked("symptom_dizziness"),
+        symptom_seizure: checked("symptom_seizure"),
+        symptom_bleeding: checked("symptom_bleeding"),
+        symptom_confusion: checked("symptom_confusion"),
+        symptom_cyanosis: checked("symptom_cyanosis"),
+        symptom_stroke_symptoms: checked("symptom_stroke_symptoms"),
+        symptom_diarrhea: checked("symptom_diarrhea"),
+        symptom_fatigue: checked("symptom_fatigue"),
+        symptom_back_pain: checked("symptom_back_pain"),
+        symptom_sore_throat: checked("symptom_sore_throat"),
+        symptom_dehydration: checked("symptom_dehydration"),
+        symptom_palpitations: checked("symptom_palpitations"),
+        symptom_high_bp: checked("symptom_high_bp"),
+        symptom_low_bp: checked("symptom_low_bp"),
+        symptom_fainting: checked("symptom_fainting"),
+
+        pregnant: checked("pregnant"),
+        chronic_disease: checked("chronic_disease"),
+        diabetes: checked("diabetes"),
+        heart_disease: checked("heart_disease"),
+        immunocompromised: checked("immunocompromised")
+    };
+
+    fetch("/triage", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        document.getElementById("result").innerHTML = `
+            <h2>Wynik</h2>
+            <p><b>ESI:</b> ${result.esi}</p>
+            <p><b>Priorytet:</b> ${result.label}</p>
+            <p><b>Rekomendacja:</b> ${result.recommendation}</p>
+            <p><b>Prawdopodobieństwo:</b> ${result.probability}%</p>
+            <p><b>Score:</b> ${result.score}</p>
+            <p><small>${result.disclaimer}</small></p>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>

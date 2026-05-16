@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 from triage_engine import (calculate_triage)
 
@@ -88,9 +88,7 @@ def symptoms():
 
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "Teletriage backend is running"
-    })
+    return render_template("index.html")
 
 
 @app.route("/triage", methods=["POST"])
