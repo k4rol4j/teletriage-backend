@@ -77,7 +77,11 @@ teletriage-project/
 └── requirements.txt
 ```
 
-## 👩‍💻 Author
+## 👥 Team Project
+
+This project was developed as part of a team project.
+
+## 👩‍💻 Repository Maintainer
 
 **Karolina Jędryczka**
 
